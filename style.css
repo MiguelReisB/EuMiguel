@@ -68,7 +68,8 @@ body.dark {
     --cor-linha-timeline: #1e90ff;
     --cor-sombra-toggle: #020202cc;
 }
-body.dark .flag-outline, body.dark .ContatoBotoes img, body.dark .RodapeContatoBotoes img, body.dark .iconeTradutor, body.dark .Slider:before { filter: invert(1); }
+body.dark .flag-outline, body.dark .ContatoBotoes img, body.dark .RodapeContatoBotoes img, body.dark .iconeTradutor, body.dark .Slider:before, body.dark img[src*="logoGeradorFPOAnimado.svg"] { filter: invert(1); }
+body:not(.dark) img[src*="pyodide.svg"] { filter: invert(1) hue-rotate(180deg); }
 
 /* BASE */
 body {
@@ -498,7 +499,7 @@ main { background: var(--cor-fundo-main); padding-top: var(--header-height); }
     gap: 0.7rem;
     transition: transform var(--transition), box-shadow var(--transition);
 }
-.card:hover { box-shadow: 0 10px 24px var(--cor-link); }
+.card:hover { box-shadow: 0 10px 24px var(--cor-link); transform: translateY(-6px); }
 .card .preview { max-width: 450px; height: auto; object-fit: contain; border-radius: 20px}
 .titulo-card { font-size: 1.3rem; margin: 0; }
 .card p { font-size: 1.05rem; }
@@ -516,7 +517,7 @@ main { background: var(--cor-fundo-main); padding-top: var(--header-height); }
     font-family: var(--fonte-tech);
     transition: var(--transition);
 }
-.link1:hover, .link2:hover{ opacity: 0.9; }
+.link1:hover, .link2:hover{ opacity: 0.85; }
 .h2SecaoProjetos, .h2SecaoSobre, .h2SecaoCertificados{ font-size: clamp(1.5rem, 3vw, 2rem); text-align: center; padding: 10px 8% 0 8%; }
 .tecnologiaIcone{
     padding-left: 6px;
@@ -744,12 +745,37 @@ main { background: var(--cor-fundo-main); padding-top: var(--header-height); }
 .RodapeColuna {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.6rem;
     min-width: 200px;
     transition: var(--transition);
 }
 .RodapeTituloColuna { font-family: var(--fonte-tech); font-size: 1.2rem; color: var(--cor-link); margin: 0 0 0.4rem 0; }
-.RodapeLogo { font-family: 'Boldonse', 'Iceberg', sans-serif; font-size: 1.8rem; margin: 0; }
+.RodapeLogoWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+}
+.RodapeIcone {
+    position: absolute;
+    width: 148px;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    transition: all var(--transition);
+}
+.RodapeLogoWrapper:hover .RodapeIcone {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px #22FA0A);
+    transform: scale(1.05) rotate(5deg);
+    z-index: 10;
+}
+.RodapeLogo { position: relative; z-index: 1; font-family: 'Boldonse', 'Iceberg', sans-serif; font-size: 1.8rem; margin: 0; }
 .RodapeCopy { font-size: 0.95rem; opacity: 0.8; max-width: 260px; }
 .RodapeNav a { color: var(--cor-texto); text-decoration: none; font-size: 1rem; transition: color var(--transition); }
 .RodapeNav a:hover { color: var(--cor-link); }
@@ -938,7 +964,7 @@ main { background: var(--cor-fundo-main); padding-top: var(--header-height); }
         box-sizing: border-box;
     }
     .Rodape { flex-direction: column; text-align: center; align-items: center; }
-    .RodapeNav, .RodapeContatoBotoes { align-items: center; gap: 8px;}
+    .RodapeCopyright, .RodapeNav, .RodapeContatoBotoes { align-items: center; gap: 8px;}
     .RodapeContatoBotoes .LinksRodape img{ justify-content: space-around; max-width: 32px;}
     .CursorDot { display: none; }
 }
