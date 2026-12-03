@@ -1,7 +1,6 @@
 [
     {
         "Titulo.pt": "Eu, Miguel",
-        "Cabecalho.pt": "Olá, Mundo!",
         "Sobre.pt": "Sobre",
         "CertificadosMenu.pt": "Certificados",
         "Projetos.pt": "Meus Projetos",
@@ -46,7 +45,7 @@
         "h2SecaoProjetos.pt": "Navegando pela minha jornada de aprendizado e 'mão na massa'.",
         "ParagrafoSecaoProjetos1.pt": "Aqui se encontram projetos e aplicações que desenvolvi para praticar, experimentar novas ideias e ampliar minha visibilidade na área.",
         "ParagrafoSecaoProjetos2.pt": "Cada projeto, por mais bobo ou pequeno que seja, é um registro da minha evolução e do compromisso constante com o crescimento profissional.",
-        "TituloContato.pt": "Vamos conversar:",
+        "TituloContato.pt": "Bora trocar uma ideia:",
         "ParagrafoContato.pt": "Preencha o formulário abaixo ou me chame diretamente pelos canais a seguir. Respondo o mais rápido que puder!",
         "LabelNome.pt": "Seu Nome",
         "LabelEmail.pt": "Seu Endereço de -mail",
@@ -89,26 +88,28 @@
     },
     {
         "id": "geradorfpo",
-        "iconecard.pt": "assets/pics-docs/previewFPO.png",
+        "iconecard.pt": "assets/pics-docs/logoGeradorFPOAnimado.svg",
         "previewProjeto.pt": "assets/pics-docs/previewGeradorFPO.webp",
-        "titulocard.pt": "Gerador FPO | Uso exclusivo da Secretaria de Saúde",
-        "descricaocard.pt": "Programa desenvolvido durante meu estágio na Secretaria de Saúde como uma forma de automatizar / solucionar o processo de digitação da FPO (Ficha de Programação Orçamentária) de cada estabelecimento de saúde do meu município, cuja função é a de criar um arquivo formatado de acordo com o layout de importação para a FPO com cada quantidade feita de cada procedimento em cada estabelecimento.",
+        "titulocard.pt": "Gerador FPO",       
+        "descricaocard.pt": "Aplicação desenvolvida durante meu estágio na Secretaria Municipal de Saúde para automatizar a geração de arquivos de importação da FPO (Ficha de Programação Orçamentária). A ferramenta interpreta relatórios de produção ambulatorial do SUS (BPAI e BPAC), consolida as quantidades por estabelecimento e procedimento e gera automaticamente o arquivo no layout exigido pelo sistema. Disponível nas versões desktop e web, com código-fonte aberto sob licença MIT.",
         "desafio.pt": "Desafio observado",
-        "detalheDesafio.pt": " Durante meu estágio na Secretaria Municipal de Saúde, identifiquei que a elaboração da FPO exigia um processo manual e repetitivo: analisar relatórios de produção do BPA, importar os relatórios de cada estabelecimento individualmente para o Excel, formatar como os dados seriam importados (tabulação e delimitação), excluir colunas desnecessárias, fazer tabelas dinâmicas para somar as quantidades de cada procedimento e posteriormente digitá-las manualmente no sistema FPO.\n\n O processo levava aproximadamente 5 horas por competência, além de estar sujeito a erros de digitação.",
-        "solucao.pt": "Solução encontrada",
-        "detalheSolucao.pt": "Desenvolvi uma ferramenta em Python capaz de interpretar automaticamente os relatórios de produção BPA Individualizado (BPAI) e BPA Consolidado (BPAC):\n - Valida e processa somente se os arquivos de entrada tiverem o formato e conteúdo reais de relatórios tanto do BPAI quanto BPAC;\n - Identifica CNES, procedimentos e quantidades;\n - Consolida as produções por CNES → procedimento → quantidade;\n - Concatena em uma String única cada registro, completando as posições necessárias com valores e caracteres que são padrões e devem ocupar uma posição fixa na linha;\n - Permite a entrada de uma competência específica pelo usuário para aquele arquivo no formato AAAAMM (AAAA = Ano; MM = Mês), fazendo com que não seja necessário a atualização do sistema a cada nova competência;\n- Gera automaticamente o arquivo no layout exigido pelo FPO Magnético;\n - Possui uma interface gráfica feita em TKinter, com instruções de uso, para facilitar a utilização por usuários não técnicos.\n\n Além da lógica de processamento, o projeto envolveu análise do layout de importação do FPO e engenharia reversa de arquivos gerados pelos próprios sistemas federais.",
+        "detalheDesafio.pt": "Durante meu estágio na Secretaria Municipal de Saúde, identifiquei que a elaboração da FPO exigia um processo manual e repetitivo: analisar relatórios de produção do BPA, importar individualmente os relatórios de cada estabelecimento para o Excel, formatar e filtrar os dados, criar tabelas dinâmicas para somar as quantidades de cada procedimento e, posteriormente, digitá-las manualmente no sistema FPO.\n\nO processo levava aproximadamente 5 horas por competência, desde a obtenção dos relatórios até a importação do arquivo final, além de estar sujeito a erros de digitação e inconsistências operacionais.",
+        "solucao.pt": "Solução desenvolvida",
+        "detalheSolucao.pt": "Desenvolvi uma aplicação em Python para automatizar o processamento dos relatórios de produção BPA Individualizado (BPAI) e BPA Consolidado (BPAC), com disponibilização nas versões desktop e web.\n\nPrincipais funcionalidades:\n- Validação do formato e conteúdo dos arquivos de entrada, verificando se correspondem aos relatórios esperados;\n- Identificação automática dos códigos CNES, procedimentos e respectivas quantidades;\n- Consolidação da produção por estabelecimento (CNES) e procedimento, somando os registros correspondentes;\n- Geração automática dos registros no layout posicional exigido pelo FPO Magnético, respeitando os tamanhos e posições dos campos;\n- Seleção da competência pelo usuário no formato AAAAMM, dispensando atualizações do código a cada novo período;\n- Interface gráfica desktop desenvolvida com Tkinter, acompanhada de instruções de utilização;\n- Módulo web executado diretamente no navegador, utilizando Pyodide para executar a lógica de processamento Python;\n- Compartilhamento da lógica central de processamento entre as versões desktop e web, evitando duplicação das regras de negócio.\n\nO desenvolvimento também envolveu investigação do layout de importação da FPO, análise de arquivos gerados pelos sistemas federais e engenharia reversa de formatos.\n\nO projeto possui repositório público no GitHub, com código-fonte disponibilizado sob licença MIT, além de executável desktop para download.",
         "resultado.pt": "Resultados",
-        "detalheResultado.pt": "▶ O processo passou de aproximadamente 5 horas para cerca de 5 minutos, considerando desde a obtenção dos relatórios no BPA até a importação do arquivo gerado no FPO;\n ▶ Redução aproximada de 98% no tempo de execução, eliminando a necessidade de digitação manual das quantidades e diminuindo consideravelmente a possibilidade de erros humanos;\n ▶Zero glosas e inconsistências à comparação entre o Valor Apresentado × Valor Aprovado.",
-        "tecnologiasUsadas.pt": "Tecnologias: ",
-        "tecnologias.pt": "Python, TKinter",
+        "detalheResultado.pt": "▶ Redução do tempo de execução de aproximadamente 5 horas para cerca de 5 minutos, considerando o fluxo desde a obtenção dos relatórios até a importação do arquivo na FPO;\n▶ Economia aproximada de 98% do tempo anteriormente necessário para o processo;\n▶ Eliminação da etapa de digitação manual das quantidades dos procedimentos, reduzindo significativamente o risco de erros operacionais;\n▶ No fechamento da competência validada, não foram identificadas inconsistências entre o Valor Apresentado e o Valor Aprovado;\n▶ Disponibilização da ferramenta em duas modalidades: aplicação desktop com executável distribuível e módulo web acessível pelo navegador;\n▶ Publicação do código-fonte no GitHub sob licença MIT, permitindo consulta, utilização e colaboração com o projeto.",
+        "tecnologiasUsadas.pt": "Tecnologias utilizadas",
+        "tecnologias.pt": "Python, JavaScript, HTML, CSS, Tkinter, Pyodide, Git, GitHub",
         "conceito.pt": "Conceitos abordados",
-        "detalheConceito.pt": "Expressões Regulares · Processamento de arquivos TXT · Estruturas de dados · Validação de dados · Automação de processos · Engenharia reversa de formatos"
+        "detalheConceito.pt": "Expressões Regulares · Processamento e leitura de arquivos TXT · Estruturas de dados · Validação de dados · Automação de processos · Engenharia reversa de formatos · Arquitetura modular · Reutilização de código · Execução de Python no navegador · Distribuição e empacotamento de aplicações · Integração e entrega contínuas (CI/CD)",
+        "link1.pt":"https://miguelreisb.github.io/Gerador-FPO-SIASUS/",
+        "link2.pt":"https://github.com/MiguelReisB/Gerador-FPO-SIASUS"
     },
     {
         "id": "matrixraingen",
         "iconecard.pt": "assets/pics-docs/previewMatrixRain.webp",
-        "titulocard.pt": "Matrix Rain Generator",
-        "descricaocard.pt": "Ferramenta desenvolvida para gerar animações personalizadas no estilo Matrix em formato WebP, com transparência e loop contínuo, permitindo estilizar READMEs do GitHub de maneira dinâmica e automatizada. Possui configurações personalizáveis de cores, dimensões, velocidade, caracteres e duração. Possui licença APACHE 2.0 para uso público e gratuito.",
+        "titulocard.pt": "Matrix Rain 4 README",
+        "descricaocard.pt": "Ferramenta desenvolvida para gerar animações personalizadas no estilo Matrix em formato WebP, com transparência e loop contínuo, permitindo estilizar READMEs do GitHub de maneira dinâmica e automatizada. Possui configurações personalizáveis de cores, dimensões, velocidade, caracteres e duração.",
         "desafio.pt": "Desafio observado",
         "detalheDesafio.pt": "A vontade de personalizar READMEs do GitHub com animações e efeitos visuais, especialmente o efeito de chuva de caracteres inspirado no filme Matrix, assim como a seção Hero do meu portfólio.\n\nEntretanto, o GitHub não permite a execução de JavaScript ou elementos dinâmicos como <canvas> diretamente nos arquivos README, impossibilitando a reprodução desse tipo de efeito em tempo real.",
         "solucao.pt": "Solução encontrada",
@@ -119,7 +120,7 @@
         "tecnologias.pt": "HTML, CSS, JavaScript, Python, Git, GitHub",
         "conceito.pt": "Conceitos abordados",
         "detalheConceito.pt": "Automação de processos com Python · Manipulação e geração de imagens animadas · Integração entre Python e JavaScript · Renderização e captura automatizada com Playwright · Manipulação de Canvas e animações com JavaScript",
-        "link2.pt": "https://github.com/MiguelReisB/matrix-rain-gen"
+        "link2.pt": "https://github.com/MiguelReisB/matrix-rain-4-readme"
     },
     {
         "id": "telefonesemergenciabrasil",
@@ -173,7 +174,7 @@
         "tecnologias.pt": "Python, TKinter, GitHub",
         "conceito.pt": "Conceitos abordados",
         "detalheConceito.pt": "Teoria dos Grafos · Matrizes de Adjacência · Lógica Booleana · Visualização de Dados (NetworkX & Matplotlib) · Interfaces Gráficas (Tkinter)",
-        "link2.pt": "https://github.com/MiguelReisB/movie-relator-recommender-system"
+        "link2.pt": "https://github.com/MiguelReisB/movie-connecter-recommender-system"
     },
     {
         "id": "themeswitch",
@@ -195,7 +196,6 @@
     },
     {
         "Titulo.en": "I, Miguel",
-        "Cabecalho.en": "Hello, World!",
         "Sobre.en": "About",
         "CertificadosMenu.en": "Certificates",
         "Projetos.en": "Projects",
@@ -277,32 +277,34 @@
         "resultado.en": "Results",
         "detalheResultado.en": "The project will result in a functional rural management MVP, allowing the centralization of information that would normally be distributed among spreadsheets and notes.\nBesides the application itself, the project provided practical experience in:\n▶ Development and improvement of skills as a Tech Lead for an application regarding decision making, business vision, communication, and leadership;\n▶ Application development with Flutter;\n▶ Frontend and backend integration;\n▶ Data modeling and relationships;\n▶ Authentication and authorization;\n▶ RLS implementation;\n▶ Development of CRUD operations;\n▶ Data validation and formatting;\n▶ Version control and collaboration using Git/GitHub;\n▶ Organization of a software project in a team.\n\nThe project also established a foundation for future functionalities, such as more complete financial reports, harvest performance indicators, and new analysis tools for the producer, as well as the possible implementation of Artificial Intelligence, capable of making suggestions and optimizing the application's activity flow.",
         "tecnologiasUsadas.en": "Technologies: ",
-        "tecnologias.en": "Flutter, Dart, Supabase, Git, GitHub ",
+        "tecnologias.en": "Flutter, Dart, Supabase, Git, GitHub",
         "conceito.en": "Concepts covered",
         "detalheConceito.en": "CRUD • Relational Database • Authentication and Authorization • Row Level Security (RLS) • Backend as a Service (BaaS) • Cross-Platform Development • Data Modeling • Layered Architecture"
     },
     {
         "id": "geradorfpo",
-        "iconecard.en": "assets/pics-docs/previewFPO.png",
+        "iconecard.en": "assets/pics-docs/logoGeradorFPOAnimado.svg",
         "previewProjeto.en": "assets/pics-docs/previewGeradorFPO.webp",
-        "titulocard.en": "Gerador FPO | Exclusive use of the Department of Health",
-        "descricaocard.en": "A program I developed during my internship at the Department of Health to automate and streamline the process of manually filling out the FPOs (Budget Planning Forms) for each health facility in my city. The program’s function is to generate a document formatted in accordance with the FPO’s import layout, including the quantities for each procedure at each facility.",
+        "titulocard.en": "Gerador FPO",
+        "descricaocard.en": "Application developed during my internship at the Municipal Health Department to automate the generation of import files for the FPO (Budget Planning Form). The tool parses SUS outpatient production reports (BPAI and BPAC), consolidates quantities by facility and procedure, and automatically generates the file in the layout required by the system. Available in desktop and web versions, open-source under the MIT license.",
         "desafio.en": "Observed challenge",
-        "detalheDesafio.en": "During my internship at the Municipal Health Department, I identified that the preparation of the FPO required a manual and repetitive process: analyzing BPA production reports, importing each facility's reports individually into Excel, formatting how the data would be imported (tabulation and delimitation), deleting unnecessary columns, creating pivot tables to sum the quantities of each procedure, and subsequently typing them manually into the FPO system.\n\nThe process took approximately 5 hours per competence month, and was prone to typing errors.",
-        "solucao.en": "Solution found",
-        "detalheSolucao.en": "I developed a Python tool capable of automatically interpreting Individualized BPA (BPAI) and Consolidated BPA (BPAC) production reports:\n- Validates and processes only if the input files have the actual format and content of both BPAI and BPAC reports;\n- Identifies CNES, procedures, and quantities;\n- Consolidates productions by CNES → procedure → quantity;\n- Concatenates each record into a single String, filling the required positions with default values and characters that must occupy a fixed position in the line;\n- Allows the user to input a specific competence month for that file in YYYYMM format (YYYY = Year; MM = Month), removing the need to update the system for each new competence month;\n- Automatically generates the file in the layout required by the Magnetic FPO;\n- Has a graphical interface built with TKinter, with usage instructions, to facilitate its use by non-technical users.\n\nBesides the processing logic, the project involved analyzing the FPO import layout and reverse-engineering files generated by the federal systems themselves.",
+        "detalheDesafio.en": "During my internship at the Municipal Health Department, I identified that preparing the FPO required a manual and repetitive process: analyzing BPA production reports, individually importing each facility's reports into Excel, formatting and filtering the data, creating pivot tables to sum the quantities of each procedure, and subsequently typing them manually into the FPO system.\n\nThe process took approximately 5 hours per competence month, from obtaining the reports to importing the final file, and was also prone to typing errors and operational inconsistencies.",
+        "solucao.en": "Solution developed",
+        "detalheSolucao.en": "I developed a Python application to automate the processing of Individualized BPA (BPAI) and Consolidated BPA (BPAC) production reports, available in both desktop and web versions.\n\nMain features:\n- Validation of input file format and content, verifying whether they match the expected reports;\n- Automatic identification of CNES codes, procedures, and respective quantities;\n- Consolidation of production by facility (CNES) and procedure, summing matching records;\n- Automatic generation of records in the positional layout required by Magnetic FPO, respecting field sizes and positions;\n- Competence month selection by the user in YYYYMM format, eliminating the need for code updates each new period;\n- Desktop graphical interface built with Tkinter, accompanied by usage instructions;\n- Web module running directly in the browser, using Pyodide to execute the Python processing logic;\n- Shared core processing logic between the desktop and web versions, avoiding duplication of business rules.\n\nDevelopment also involved investigating the FPO import layout, analyzing files generated by federal systems, and format reverse engineering.\n\nThe project has a public repository on GitHub with source code available under the MIT license, in addition to a downloadable desktop executable.",
         "resultado.en": "Results",
-        "detalheResultado.en": "▶ The process went from approximately 5 hours to about 5 minutes, considering everything from obtaining the reports in the BPA to importing the generated file into the FPO;\n▶ An approximate 98% reduction in execution time, eliminating the need for manual typing of quantities and considerably reducing the possibility of human errors;\n▶ Zero rejections and inconsistencies when comparing the Presented Value vs. Approved Value.",
-        "tecnologiasUsadas.en": "Technologies: ",
-        "tecnologias.en": "Python, TKinter",
+        "detalheResultado.en": "▶ Reduction of execution time from approximately 5 hours to about 5 minutes, considering the workflow from obtaining the reports to importing the file into the FPO;\n▶ Approximate 98% savings in the time previously required for the process;\n▶ Elimination of the manual typing step for procedure quantities, significantly reducing the risk of operational errors;\n▶ At the closing of the validated competence month, no inconsistencies were found between the Presented Value and the Approved Value;\n▶ Availability of the tool in two formats: a desktop application with a distributable executable and a web module accessible via browser;\n▶ Source code published on GitHub under the MIT license, enabling inspection, usage, and collaboration on the project.",
+        "tecnologiasUsadas.en": "Technologies used",
+        "tecnologias.en": "Python, JavaScript, HTML, CSS, Tkinter, Pyodide, Git, GitHub",
         "conceito.en": "Concepts covered",
-        "detalheConceito.en": "Regular Expressions · TXT File Processing · Data Structures · Data Validation · Process Automation · Format Reverse Engineering"
+        "detalheConceito.en": "Regular Expressions · TXT file processing and reading · Data structures · Data validation · Process automation · Format reverse engineering · Modular architecture · Code reuse · Running Python in the browser · Application packaging and distribution · Continuous Integration and Delivery (CI/CD)",
+        "link1.en":"https://miguelreisb.github.io/Gerador-FPO-SIASUS/",
+        "link2.en":"https://github.com/MiguelReisB/Gerador-FPO-SIASUS"
     },
     {
         "id": "matrixraingen",
         "iconecard.en": "assets/pics-docs/previewMatrixRain.webp",
-        "titulocard.en": "Matrix Rain Generator",
-        "descricaocard.en": "Tool developed to generate custom Matrix-style animations in WebP format, with transparency and continuous loop, allowing GitHub READMEs to be styled in a dynamic and automated way. It features customizable settings for colors, dimensions, speed, characters, and duration. Licensed under APACHE 2.0 for free and public use.",
+        "titulocard.en": "Matrix Rain 4 README",
+        "descricaocard.en": "Tool developed to generate custom Matrix-style animations in WebP format, with transparency and continuous loop, allowing GitHub READMEs to be styled in a dynamic and automated way. It features customizable settings for colors, dimensions, speed, characters, and duration.",
         "desafio.en": "Observed challenge",
         "detalheDesafio.en": "The desire to customize GitHub READMEs with animations and visual effects, especially the rain of characters effect inspired by the movie The Matrix, just like the Hero section of my portfolio.\n\nHowever, GitHub does not allow the execution of JavaScript or dynamic elements such as <canvas> directly inside README files, making it impossible to reproduce this kind of effect in real time.",
         "solucao.en": "Solution found",
@@ -313,7 +315,7 @@
         "tecnologias.en": "HTML, CSS, JavaScript, Python, Git, GitHub",
         "conceito.en": "Concepts covered",
         "detalheConceito.en": "Process automation with Python · Animated image manipulation and generation · Python and JavaScript integration · Automated rendering and capture with Playwright · Canvas manipulation and animations with JavaScript",
-        "link2.en": "https://github.com/MiguelReisB/matrix-rain-gen"
+        "link2.en": "https://github.com/MiguelReisB/matrix-rain-4-readme"
     },
     {
         "id": "telefonesemergenciabrasil",
@@ -367,7 +369,7 @@
         "tecnologias.en": "Python, TKinter, GitHub",
         "conceito.en": "Concepts covered",
         "detalheConceito.en": "Graph Theory · Adjacency Matrices · Boolean Logic · Data Visualization (NetworkX & Matplotlib) · Graphical Interfaces (Tkinter)",
-        "link2.en": "https://github.com/MiguelReisB/movie-relator-recommender-system"
+        "link2.en": "https://github.com/MiguelReisB/movie-connecter-recommender-system"
     },
     {
         "id": "themeswitch",
@@ -389,7 +391,6 @@
     },
     {
         "Titulo.es": "Yo, Miguel",
-        "Cabecalho.es": "¡Hola, Mundo!",
         "Sobre.es": "Sobre",
         "CertificadosMenu.es": "Certificados",
         "Projetos.es": "Proyectos",
@@ -477,26 +478,28 @@
     },
     {
         "id": "geradorfpo",
-        "iconecard.es": "assets/pics-docs/previewFPO.png",
+        "iconecard.es": "assets/pics-docs/logoGeradorFPOAnimado.svg",
         "previewProjeto.es": "assets/pics-docs/previewGeradorFPO.webp",
-        "titulocard.es": "Gerador FPO | Uso exclusivo de la Secretaría de Salud",
-        "descricaocard.es": "Programa desarrollado durante mis prácticas en la Secretaría de Salud como una forma de automatizar / solucionar el proceso de digitación de la FPO (Ficha de Programación Presupuestaria) de cada centro de salud de mi municipio, cuya función es la de crear un archivo formateado según el diseño de importación para la FPO con cada cantidad realizada de cada procedimiento en cada centro.",
+        "titulocard.es": "Gerador FPO",
+        "descricaocard.es": "Aplicación desarrollada durante mis prácticas en la Secretaría Municipal de Salud para automatizar la generación de archivos de importación de la FPO (Ficha de Programación Presupuestaria). La herramienta interpreta informes de producción ambulatoria del SUS (BPAI y BPAC), consolida las cantidades por establecimiento y procedimiento y genera automáticamente el archivo en el formato exigido por el sistema. Disponible en versiones desktop y web, con código abierto bajo licencia MIT.",
         "desafio.es": "Desafío observado",
-        "detalheDesafio.es": "Durante mis prácticas en la Secretaría Municipal de Salud, identifiqué que la elaboración de la FPO requería un proceso manual y repetitivo: analizar informes de producción del BPA, importar los informes de cada centro individualmente a Excel, formatear cómo se importarían los datos (tabulación y delimitación), eliminar columnas innecesarias, hacer tablas dinámicas para sumar las cantidades de cada procedimiento y posteriormente digitarlas manualmente en el sistema FPO.\n\n El proceso tomaba aproximadamente 5 horas por competencia, además de estar sujeto a errores de digitación.",
-        "solucao.es": "Solución encontrada",
-        "detalheSolucao.es": "Desarrollé una herramienta en Python capaz de interpretar automáticamente los informes de producción BPA Individualizado (BPAI) y BPA Consolidado (BPAC):\n - Valida y procesa solo si los archivos de entrada tienen el formato y contenido reales de informes tanto del BPAI como BPAC;\n - Identifica CNES, procedimientos y cantidades;\n - Consolida las producciones por CNES → procedimiento → cantidad;\n - Concatena en una String única cada registro, completando las posiciones necesarias con valores y caracteres que son patrones y deben ocupar una posición fija en la línea;\n - Permite la entrada de una competencia específica por el usuario para ese archivo en el formato AAAAMM (AAAA = Año; MM = Mes), haciendo que no sea necesaria la actualización del sistema a cada nueva competencia;\n- Genera automáticamente el archivo en el diseño exigido por el FPO Magnético;\n - Posee una interfaz gráfica hecha en TKinter, con instrucciones de uso, para facilitar la utilización por usuarios no técnicos.\n\n Además de la lógica de procesamiento, el proyecto involucró el análisis del diseño de importación del FPO e ingeniería inversa de archivos generados por los propios sistemas federales.",
+        "detalheDesafio.es": "Durante mis prácticas en la Secretaría Municipal de Salud, identifiqué que la elaboración de la FPO exigía un proceso manual y repetitivo: analizar informes de producción del BPA, importar individualmente los informes de cada establecimiento a Excel, formatear y filtrar los datos, crear tablas dinámicas para sumar las cantidades de cada procedimiento y, posteriormente, digitarlas manualmente en el sistema FPO.\n\nEl proceso tomaba aproximadamente 5 horas por competencia, desde la obtención de los informes hasta la importación del archivo final, además de estar sujeto a errores de digitación e inconsistencias operativas.",
+        "solucao.es": "Solución desarrollada",
+        "detalheSolucao.es": "Desarrollé una aplicación en Python para automatizar el procesamiento de los informes de producción BPA Individualizado (BPAI) y BPA Consolidado (BPAC), disponible en versiones desktop y web.\n\nPrincipales funcionalidades:\n- Validación del formato y contenido de los archivos de entrada, verificando si corresponden a los informes esperados;\n- Identificación automática de los códigos CNES, procedimientos y respectivas cantidades;\n- Consolidación de la producción por establecimiento (CNES) y procedimiento, sumando los registros correspondientes;\n- Generación automática de los registros en el formato posicional exigido por el FPO Magnético, respetando los tamaños y posiciones de los campos;\n- Selección de la competencia por parte del usuario en el formato AAAAMM, evitando actualizaciones del código en cada nuevo período;\n- Interfaz gráfica desktop desarrollada con Tkinter, acompañada de instrucciones de uso;\n- Módulo web ejecutado directamente en el navegador, utilizando Pyodide para ejecutar la lógica de procesamiento Python;\n- Compartición de la lógica central de procesamiento entre las versiones desktop y web, evitando la duplicación de las reglas de negocio.\n\nEl desarrollo también involucró la investigación del formato de importación de la FPO, el análisis de archivos generados por los sistemas federales y la ingeniería inversa de formatos.\n\nEl proyecto cuenta con un repositorio público en GitHub con código fuente disponible bajo licencia MIT, además de un ejecutable desktop para descarga.",
         "resultado.es": "Resultados",
-        "detalheResultado.es": "▶ El proceso pasó de aproximadamente 5 horas a cerca de 5 minutos, considerando desde la obtención de los informes en el BPA hasta la importación del archivo generado en el FPO;\n ▶ Reducción aproximada del 98% en el tiempo de ejecución, eliminando la necesidad de digitación manual de las cantidades y disminuyendo considerablemente la posibilidad de errores humanos;\n ▶ Cero glosas e inconsistencias en la comparación entre el Valor Presentado × Valor Aprobado.",
-        "tecnologiasUsadas.es": "Tecnologías: ",
-        "tecnologias.es": "Python, TKinter",
+        "detalheResultado.es": "▶ Reducción del tiempo de ejecución de aproximadamente 5 horas a cerca de 5 minutos, considerando el flujo desde la obtención de los informes hasta la importación del archivo en la FPO;\n▶ Ahorro aproximado del 98% del tiempo anteriormente necesario para el proceso;\n▶ Eliminación de la etapa de digitación manual de las cantidades de los procedimientos, reduciendo significativamente el riesgo de errores operativos;\n▶ En el cierre de la competencia validada, no se identificaron inconsistencias entre el Valor Presentado y el Valor Aprobado;\n▶ Disponibilidad de la herramienta en dos modalidades: aplicación desktop con ejecutable distribuible y módulo web accesible desde el navegador;\n▶ Publicación del código fuente en GitHub bajo licencia MIT, permitiendo consulta, uso y colaboración con el proyecto.",
+        "tecnologiasUsadas.es": "Tecnologías utilizadas",
+        "tecnologias.es": "Python, JavaScript, HTML, CSS, Tkinter, Pyodide, Git, GitHub",
         "conceito.es": "Conceptos abordados",
-        "detalheConceito.es": "Expresiones Regulares · Procesamiento de archivos TXT · Estructuras de datos · Validación de datos · Automatización de procesos · Ingeniería inversa de formatos"
+        "detalheConceito.es": "Expresiones Regulares · Procesamiento y lectura de archivos TXT · Estructuras de datos · Validación de datos · Automatización de procesos · Ingeniería inversa de formatos · Arquitectura modular · Reutilización de código · Ejecución de Python en el navegador · Distribución y empaquetado de aplicaciones · Integración y entrega continuas (CI/CD)",
+        "link1.es":"https://miguelreisb.github.io/Gerador-FPO-SIASUS/",
+        "link2.es": "https://github.com/MiguelReisB/Gerador-FPO-SIASUS"
     },
     {
         "id": "matrixraingen",
         "iconecard.es": "assets/pics-docs/previewMatrixRain.webp",
-        "titulocard.es": "Matrix Rain Generator",
-        "descricaocard.es": "Herramienta desarrollada para generar animaciones personalizadas al estilo Matrix en formato WebP, con transparencia y bucle continuo, permitiendo estilizar READMEs de GitHub de manera dinámica y automatizada. Cuenta con configuraciones personalizables de colores, dimensiones, velocidad, caracteres y duración. Posee licencia APACHE 2.0 para uso público y gratuito.",
+        "titulocard.es": "Matrix Rain 4 README",
+        "descricaocard.es": "Herramienta desarrollada para generar animaciones personalizadas al estilo Matrix en formato WebP, con transparencia y bucle continuo, permitiendo estilizar READMEs de GitHub de manera dinámica y automatizada. Cuenta con configuraciones personalizables de colores, dimensiones, velocidad, caracteres y duración.",
         "desafio.es": "Desafío observado",
         "detalheDesafio.es": "El deseo de personalizar READMEs de GitHub con animaciones y efectos visuales, especialmente el efecto de lluvia de caracteres inspirado en la película Matrix, al igual que en la sección Hero de mi portafolio.\n\nSin embargo, GitHub no permite la ejecución de JavaScript ni de elementos dinámicos como <canvas> directamente en los archivos README, imposibilitando la reproducción de este tipo de efecto en tiempo real.",
         "solucao.es": "Solución encontrada",
@@ -507,7 +510,7 @@
         "tecnologias.es": "HTML, CSS, JavaScript, Python, Git, GitHub",
         "conceito.es": "Conceptos abordados",
         "detalheConceito.es": "Automatización de procesos con Python · Manipulación y generación de imágenes animadas · Integración entre Python y JavaScript · Renderizado y captura automatizada con Playwright · Manipulación de Canvas y animaciones con JavaScript",
-        "link2.es": "https://github.com/MiguelReisB/matrix-rain-gen"
+        "link2.es": "https://github.com/MiguelReisB/matrix-rain-4-readme"
     },
     {
         "id": "telefonesemergenciabrasil",
@@ -561,7 +564,7 @@
         "tecnologias.es": "Python, TKinter, GitHub",
         "conceito.es": "Conceptos abordados",
         "detalheConceito.es": "Teoría de Grafos · Matrices de Adyacencia · Lógica Booleana · Visualización de Datos (NetworkX & Matplotlib) · Interfaces Gráficas (Tkinter)",
-        "link2.es": "https://github.com/MiguelReisB/movie-relator-recommender-system"
+        "link2.es": "https://github.com/MiguelReisB/movie-connecter-recommender-system"
     },
     {
         "id": "themeswitch",
