@@ -85,9 +85,9 @@ function renderizarProjetos(lang) {
     cardContainer.innerHTML = '';
 
     const labels = {
-        'pt': { ver: 'Ver Projeto', repo: 'Repositório no GitHub', detalhes: 'Detalhes do Projeto' },
-        'en': { ver: 'View Project', repo: 'GitHub Repository', detalhes: 'Project Details' },
-        'es': { ver: 'Ver Proyecto', repo: 'Repositorio en GitHub', detalhes: 'Detalles del Proyecto' }
+        'pt': { ver: 'Ver Projeto Ao Vivo', repo: 'Repositório no GitHub', detalhes: 'Detalhes do Projeto' },
+        'en': { ver: 'View Live Project', repo: 'GitHub Repository', detalhes: 'Project Details' },
+        'es': { ver: 'Ver Proyecto En Vivo', repo: 'Repositorio en GitHub', detalhes: 'Detalles del Proyecto' }
     };
     const textoBotao = labels[lang] || labels['pt'];
     const projetos = rawData.filter(item => item[`titulocard.${lang}`]);
@@ -146,6 +146,7 @@ function getTechIcons(techString) {
         'Colab': 'colab.svg',
         'JSON': 'json.svg',
         'TKinter': 'tk.svg',
+        'Pyodide': 'pyodide.svg'
     };
 
     const textoLimpo = techString.split('|')[0];
